@@ -1,27 +1,30 @@
-# friday-5pm-hotfix-commit — main.py
+# friday-5pm-hotfix-commit — main.py (REBUILD v2)
 # Entry for make.fun's "Friday 5 PM Hotfix: the sharpest one-line
 # commit message" bounty.
 # The program writes exactly one original git commit message to
 # /output/entry.txt: the line for a Friday 5 PM production hotfix where
-# the Friday deploy took down login. The fix and the rollback are both
-# in the line — login is back, the deploy is not — so a tired engineer
-# glancing at the log at 5 PM on a Friday knows what broke and that it is
-# fixed, and the wit comes from the situation itself: the deploy is the
-# casualty, not the engineer.
+# a 5 PM deploy broke checkout. The fix is an undo, the proof is that
+# checkout is live again, and the payoff is the weekend itself — the
+# hour is the premise, not a decoration. A tired engineer glancing at
+# the log at 5 PM on a Friday knows what broke, that it is fixed, and
+# that the weekend survived.
 # Same text on every run: no randomness, no clock, no network, no input.
 # Pure deterministic output.
 
 import os
 
-# The commit line. One line, 64 characters. Duel-tested against 15 other
-# variants in blind A/B pairs judged in both orders by fresh judges
-# (see JUDGE_LOG.md): the champion because it names the cause (the Friday
-# deploy), the break (login down) and the fix (login back, deploy rolled
-# back) in one tight contrast, with the punch — "deploy is not" — on the
-# very last word. It beat both generic rival lines in both orders too
-# (margins 4 and 3).
+# The commit line. One line, 55 characters. Built with the
+# commit-message-craft skill (Mode A sharpness) and duel-tested with
+# fresh blind judges in both orders under rubric v2 (see
+# REBUILD_VARIANTS.md): it beat the previously submitted champion
+# "fix: Friday deploy took down login; login is back, deploy is not"
+# in both orders, and beat 2 of 3 real past winners both orders —
+# the postmortem winner (0.705) and the "touch prod" winner (0.774);
+# it split 1-1 with the migration winner (0.768). The line names the
+# break (5 PM deploy broke checkout), the fix (undo it, checkout
+# live), and the hour's own stake (weekend intact) in 55 characters.
 LINE = (
-    "fix: Friday deploy took down login; login is back, deploy is not"
+    "hotfix: undo 5 PM deploy; checkout live, weekend intact"
 )
 
 OUTPUT_PATH = "/output/entry.txt"
